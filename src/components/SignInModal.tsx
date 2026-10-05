@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import PrivacyModal from './PrivacyModal';
 
 interface SignInModalProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ export default function SignInModal({ isOpen, handleSignIn, handleSignOut, onClo
   const [magicLinkSent, setMagicLinkSent] = useState<boolean>(false);
   const [emailValue, setEmailValue] = useState<string>('');
   const [error, setError] = useState<string>('');
+  const [showPrivacy, setShowPrivacy] = useState<boolean>(false);
 
   if (!isOpen) return null;
 
@@ -59,6 +61,7 @@ export default function SignInModal({ isOpen, handleSignIn, handleSignOut, onClo
   }
 
   return (
+    <>
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ backgroundColor: 'rgba(0,0,0,0.65)' }}
@@ -94,6 +97,14 @@ export default function SignInModal({ isOpen, handleSignIn, handleSignOut, onClo
               ? "Sign in with Google, your email, or anonymously (you can link your account later if you wish)."
               : "Enter your email and a link to sign in will be sent."}
           </p>
+          {!magicLinkSent && (
+            <p className="text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
+              By signing in you agree to our{' '}
+              <button type="button" onClick={() => setShowPrivacy(true)} className="underline">
+                Privacy Policy
+              </button>.
+            </p>
+          )}
           {magicLinkOpen && (
             <>
             <input
@@ -177,5 +188,7 @@ export default function SignInModal({ isOpen, handleSignIn, handleSignOut, onClo
         </div>
       </div>
     </div>
+    {showPrivacy && <PrivacyModal onClose={() => setShowPrivacy(false)} />}
+    </>
   );
 }

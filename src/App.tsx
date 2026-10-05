@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { Outlet } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ChatPanel from './components/ChatPanel';
@@ -654,7 +653,6 @@ export default function App() {
               limitReached={limitReached}
             />
           </div>
-          <Outlet />
         </div>
       </main>
       

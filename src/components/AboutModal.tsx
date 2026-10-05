@@ -1,11 +1,16 @@
+import { useState } from 'react';
 import Modal from './Modal';
+import PrivacyModal from './PrivacyModal';
 
 interface AboutModalProps {
   onClose: () => void;
 }
 
 export default function AboutModal({ onClose }: AboutModalProps) {
+  const [showPrivacy, setShowPrivacy] = useState(false);
+
   return (
+    <>
     <Modal onClose={onClose}>
       <h2 className="text-2xl font-semibold mb-4">About NewsDash</h2>
       <p className="mb-3" style={{ color: 'rgb(var(--text-secondary))' }}>
@@ -39,6 +44,13 @@ export default function AboutModal({ onClose }: AboutModalProps) {
       <p style={{ color: 'rgb(var(--text-muted))' }} className="text-sm">
         Version 1.0 · Built with React, Vite, and Tailwind CSS. <a href="https://github.com/aronsonben/newsdash" target='_blank' className='underline'>Check out the project on Github.</a>
       </p>
+      <p className="text-sm mt-2">
+        <button onClick={() => setShowPrivacy(true)} className="underline" style={{ color: 'rgb(var(--text-muted))' }}>
+          Privacy Policy
+        </button>
+      </p>
     </Modal>
+    {showPrivacy && <PrivacyModal onClose={() => setShowPrivacy(false)} />}
+    </>
   );
 }

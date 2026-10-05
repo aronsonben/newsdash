@@ -1,9 +1,13 @@
 import { useState, useEffect } from 'react';
 import type { User } from 'firebase/auth';
+import { reauthenticateWithPopup } from 'firebase/auth';
 import Modal from './Modal';
 import { useLocalStorage } from '../services/useLocalStorage';
 import { getUserProfile } from '../lib/firestore';
-import { auth } from '../lib/auth';
+import { auth, googleProvider } from '../lib/auth';
+
+// Browser storage written by the app; wiped after account deletion.
+const LOCAL_KEYS = ['newsdash_username', 'newsdash_prompt_cache', 'newsdash_response_cache', 'newsdash_api_usage', 'newsdash_saved_blocks', 'temp_email'];
 
 interface AccountModalProps {
   user: User;
@@ -26,6 +30,11 @@ export default function AccountModal({ user, onSignOut, onClose }: AccountModalP
   const [subscribeLoading, setSubscribeLoading] = useState(false);
   const [showDigestTooltip, setShowDigestTooltip] = useState(false);
 
+  // ── Account deletion state ───────────────────────────────────────────────
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleteText, setDeleteText] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
   // Load current subscription status from the users/{uid} Firestore document on open.
   useEffect(() => {
     getUserProfile(user.uid)
@@ -73,6 +82,45 @@ export default function AccountModal({ user, onSignOut, onClose }: AccountModalP
       console.error('[AccountModal] Failed to update subscription:', err);
     } finally {
       setSubscribeLoading(false);
+    }
+  };
+
+  /**
+   * Deletes the account via /api/delete-account. If the server says the sign-in is too old,
+   * Google users re-authenticate via popup and the request is retried; other providers are
+   * asked to sign in again. On success, local data is wiped and the app reloads signed out.
+   */
+  const handleDeleteAccount = async () => {
+    setDeleting(true);
+    setDeleteError('');
+    try {
+      const callApi = async (forceRefresh: boolean) => {
+        const token = await auth.currentUser?.getIdToken(forceRefresh);
+        if (!token) throw new Error('Not signed in');
+        return fetch('/api/delete-account', { method: 'POST', headers: { Authorization: `Bearer ${token}` } });
+      };
+
+      let res = await callApi(false);
+      if (res.status === 403 && (await res.clone().json().catch(() => ({}))).code === 'reauth-required') {
+        const isGoogle = user.providerData.some(p => p.providerId === 'google.com');
+        if (!isGoogle) {
+          setDeleteError('For security, please sign out, sign in again, and then retry within a few minutes.');
+          return;
+        }
+        await reauthenticateWithPopup(user, googleProvider);
+        res = await callApi(true);
+      }
+      if (!res.ok) throw new Error(`Request failed (${res.status})`);
+
+      onSignOut();
+      LOCAL_KEYS.forEach(k => localStorage.removeItem(k));
+      sessionStorage.clear();
+      window.location.reload();
+    } catch (err) {
+      console.error('[AccountModal] Failed to delete account:', err);
+      setDeleteError('Could not delete your account. Please try again.');
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -127,6 +175,9 @@ export default function AccountModal({ user, onSignOut, onClose }: AccountModalP
               </button>
             </div>
           )}
+          <p className="text-xs mt-1" style={{ color: 'rgb(var(--text-muted))' }}>
+            Shown to others on news summaries you generate, and kept there even if you delete your account.
+          </p>
         </div>
         <div>
           <p className="text-xs font-medium uppercase tracking-wide mb-1" style={{ color: 'rgb(var(--text-muted))' }}>Email</p>
@@ -196,6 +247,51 @@ export default function AccountModal({ user, onSignOut, onClose }: AccountModalP
       >
         Sign out
       </button>
+
+      {/* Account deletion */}
+      <div className="mt-5 pt-4 border-t" style={{ borderColor: 'rgb(var(--border))' }}>
+        {!confirmingDelete ? (
+          <button
+            onClick={() => setConfirmingDelete(true)}
+            className="text-xs underline text-red-500 opacity-80 hover:opacity-100"
+          >
+            Delete account
+          </button>
+        ) : (
+          <div className="space-y-2">
+            <p className="text-sm" style={{ color: 'rgb(var(--text-secondary))' }}>
+              This permanently deletes your saved blocks, digest subscription and sign-in account. It cannot be undone.
+              Type <b>DELETE</b> to confirm.
+            </p>
+            <input
+              type="text"
+              value={deleteText}
+              onChange={e => setDeleteText(e.target.value)}
+              disabled={deleting}
+              className="w-full px-2 py-1 rounded-lg border text-sm focus:outline-none"
+              style={{ backgroundColor: 'rgb(var(--bg-secondary))', borderColor: 'rgb(var(--border))', color: 'rgb(var(--text-primary))' }}
+            />
+            {deleteError && <p className="text-xs text-red-500">{deleteError}</p>}
+            <div className="flex gap-2">
+              <button
+                onClick={handleDeleteAccount}
+                disabled={deleteText !== 'DELETE' || deleting}
+                className="px-3 py-1 text-sm rounded-lg bg-red-600 text-white disabled:opacity-40"
+              >
+                {deleting ? 'Deleting…' : 'Permanently delete'}
+              </button>
+              <button
+                onClick={() => { setConfirmingDelete(false); setDeleteText(''); setDeleteError(''); }}
+                disabled={deleting}
+                className="px-3 py-1 text-sm rounded-lg border"
+                style={{ borderColor: 'rgb(var(--border))', color: 'rgb(var(--text-secondary))' }}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </Modal>
   );
 }

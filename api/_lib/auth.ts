@@ -7,6 +7,8 @@ export interface AuthedUser {
   email: string | null;
   emailVerified: boolean;
   isAnonymous: boolean;
+  /** Unix seconds of the user's last actual sign-in (not token refresh). */
+  authTime: number;
 }
 
 function bearerToken(req: VercelRequest): string | null {
@@ -31,6 +33,7 @@ export async function requireUser(req: VercelRequest, res: VercelResponse): Prom
       email: decoded.email ?? null,
       emailVerified: decoded.email_verified === true,
       isAnonymous: decoded.firebase?.sign_in_provider === 'anonymous',
+      authTime: decoded.auth_time,
     };
   } catch {
     res.status(401).json({ error: 'Invalid or expired token' });
