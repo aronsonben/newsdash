@@ -1,4 +1,4 @@
-import { CacheData, GeminiStreamResponse, GeminiGenerateResponse, PromptStats, HistoryEntry, SerializedTimestamp } from 'src/types';
+import { CacheData, GeminiStreamResponse, GeminiGenerateResponse, PromptStats, HistoryEntry, SerializedTimestamp, QueryTopic } from 'src/types';
 import { auth } from './auth';
 
 export type GenerateRequest = {
@@ -66,6 +66,23 @@ export const apiClient = {
     };
   },
 };
+
+/** Asks the server to group a prompt's recent search queries into topics (and save them). Throws on failure. */
+export async function summarizeQueries(promptId: string): Promise<QueryTopic[]> {
+  const token = await auth.currentUser?.getIdToken();
+  if (!token) throw new Error('Please sign in to summarize queries.');
+
+  const res = await fetch('/api/summarize-queries', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ promptId }),
+  });
+  if (!res.ok) {
+    throw new Error(res.status === 401 ? 'Please sign in to summarize queries.' : `Request failed (${res.status}).`);
+  }
+  const data = await res.json();
+  return Array.isArray(data.topics) ? (data.topics as QueryTopic[]) : [];
+}
 
 // ─── Firestore cache (via Vercel serverless functions) ────────────────────────
 

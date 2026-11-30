@@ -1,5 +1,10 @@
 /// <reference types="vite/client" />
 
+interface ImportMetaEnv {
+  /** Vercel deployment environment; only present if system env vars are exposed to the build. */
+  readonly VITE_VERCEL_ENV?: 'production' | 'preview' | 'development';
+}
+
 // interface ImportMetaEnv {
 //   readonly VITE_API_BASE_URL?: string;
 //   readonly VITE_API_KEY?: string;

@@ -120,6 +120,13 @@ export interface HistoryEntry {
   textHeadings: string[];          // extracted markdown headings, emoji stripped
 }
 
+/** A group of similar search queries for a prompt, with how many searches fell under it */
+export interface QueryTopic {
+  topic: string;
+  count: number;
+  queries: string[];            // distinct queries in the group
+}
+
 /** One document in the prompt_stats collection — aggregated metrics across all generations */
 export interface PromptStats {
   promptId: string;
