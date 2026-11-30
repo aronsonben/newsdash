@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createHmac } from 'crypto';
 import { GoogleGenAI } from '@google/genai';
 import { Resend } from 'resend';
+import type { Timestamp } from 'firebase-admin/firestore';
 import { getAdminDb } from './_lib/admin.js';
 import { requireCron } from './_lib/auth.js';
 
@@ -83,15 +84,36 @@ Your job is to distill it into the most important points for a quick at-a-glance
 - Do not use headings. Use bold and lists instead of markdown headers.
 - Tone: direct and no-fluff. Your audience is climate-minded professionals who want rapid, scannable summaries.`;
 
+const CLIMATE_NEWS_FUN_SYSTEM_INSTRUCTION = `You are a climate journalist writing a short summary for a weekly climate news email newsletter.
+
+The text you are given to summarize is a research summary of the latest climate, environment, and sustainability news from the past week, pulled from an online web search.
+
+Your job is to distill it into the most important points for a quick at-a-glance email digest. 
+
+- Write no more than 4 sentences of prose. If there are multiple distinct events worth highlighting, use a short bullet list (3-4 items) instead of run-on sentences.
+- Use **bold** to highlight key subjects: organization names, policy names, dollar amounts, legislation, and deadlines.
+- Lead with the biggest, most action-oriented news. Prioritize near-term, timeline-based stories over long-term background topics.
+- Do not use headings. Use bold and lists instead of markdown headers.
+- Tone: Direct to the point but energetic and optimistic.
+
+Your audience is climate-minded individuals wanting to stay up to date on the latest climate news happening around them so they can take part in climate action, celebrate climate victories, or be aware of ongoing climate publications so they can be fully aware of what's happening in their area.
+`
+
+
 /**
  * Calls Gemini to distill the full cached text into a 3-4 sentence email digest summary.
  * Falls back to extractFirstParagraph if the API call fails.
  */
-async function summarizeWithLLM(textWithCitations: string, shortcutName: string): Promise<string> {
+async function summarizeWithLLM(text: string, shortcutName: string, tone: Tone): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     console.warn('[send-weekly-report] GEMINI_API_KEY not set; falling back to extractFirstParagraph');
-    return extractFirstParagraph(textWithCitations);
+    return extractFirstParagraph(text);
+  }
+
+  let instruction = CLIMATE_NEWS_SYSTEM_INSTRUCTION;
+  if (tone === "fun") {
+    instruction = CLIMATE_NEWS_FUN_SYSTEM_INSTRUCTION;
   }
 
   const ai = new GoogleGenAI({ apiKey });
@@ -99,21 +121,21 @@ async function summarizeWithLLM(textWithCitations: string, shortcutName: string)
   try {
     const response = await ai.models.generateContent({
       model: 'gemini-3.1-flash-lite',
-      contents: `Summarize the following ${shortcutName} report:\n\n${textWithCitations}`,
-      config: { systemInstruction: CLIMATE_NEWS_SYSTEM_INSTRUCTION },
+      contents: `Summarize the following ${shortcutName} report:\n\n${text}`,
+      config: { systemInstruction: instruction },
     });
 
     const summary = response.text?.trim();
     if (!summary) {
       console.warn(`[send-weekly-report] Empty LLM summary for "${shortcutName}"; falling back`);
-      return extractFirstParagraph(textWithCitations);
+      return extractFirstParagraph(text);
     }
 
     console.log(`[send-weekly-report] Summarized "${shortcutName}" (${summary.length} chars)`);
     return summary;
   } catch (err) {
     console.error(`[send-weekly-report] Gemini summarization failed for "${shortcutName}":`, err);
-    return extractFirstParagraph(textWithCitations);
+    return extractFirstParagraph(text);
   }
 }
 
@@ -129,7 +151,14 @@ function generateUnsubscribeToken(userId: string): string {
 
 // ─── Email template ───────────────────────────────────────────────────────────
 
-type ShortcutSection = { name: string; icon: string; paragraph: string };
+/** Subset of a prompt_cache document (see CacheData in src/types.ts) using the Admin SDK Timestamp. */
+type PromptCacheDoc = {
+  data?: { text?: string };
+  updatedAt?: Timestamp;
+};
+
+type ShortcutSection = { name: string; icon: string; paragraph: string; generatedAt?: string };
+type Tone = "direct" | "fun";
 
 /**
  * Builds the full HTML email string for a single subscriber.
@@ -188,7 +217,7 @@ function buildEmailHtml(sections: ShortcutSection[], unsubscribeUrl: string, app
     return parts.join(' ');
   };
 
-  const sectionHtml = sections.map(({ name, icon, paragraph }, i) => `
+  const sectionHtml = sections.map(({ name, icon, paragraph, generatedAt }, i) => `
     <tr>
       <td style="padding:20px 36px 0;">
         <table cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px;">
@@ -204,6 +233,7 @@ function buildEmailHtml(sections: ShortcutSection[], unsubscribeUrl: string, app
         <p style="margin:0;font-size:14px;line-height:1.75;color:#4A3528;">${renderMarkdown(paragraph)}</p>
         <p style="margin:8px 0 0;font-size:12px;padding-bottom:20px;${i < sections.length - 1 ? 'border-bottom:1px solid #D4C4B0;' : ''}">
           <a href="${appUrl}" style="color:#8B4513;text-decoration:underline;" target="_blank" rel="noopener noreferrer">Click to dive deeper on ${escapeHtml(name)} &rarr;</a>
+          ${generatedAt ? `<br><span style="font-size:10px;color:#A08060;">Generated at ${escapeHtml(generatedAt)}</span>` : ''}
         </p>
       </td>
     </tr>`).join('');
@@ -237,7 +267,16 @@ function buildEmailHtml(sections: ShortcutSection[], unsubscribeUrl: string, app
           </tr>
           <tr>
             <td style="padding:28px 36px 8px;">
-              <p style="margin:0;font-size:14px;line-height:1.6;color:#6B4E3D;">Here&rsquo;s a summary of this week&rsquo;s stories across your five news categories.</p>
+              <table cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="vertical-align:middle;padding-right:10px;">
+                    <img src="${appUrl}/benicon.png" alt="Ben" height="32" style="display:block;border-radius:50%;height:32px;width:auto;">
+                  </td>
+                  <td style="vertical-align:middle;">
+                    <p style="margin:0;font-size:14px;line-height:1.6;color:#6B4E3D;">Hey! It&rsquo;s Ben (NewsDash dev). Here&rsquo;s a summary of the top climate news stories going on locally, all generated fresh this morning. Enjoy and have a nice week!</p>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
           ${sectionHtml}
@@ -281,6 +320,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const appUrl = process.env.NODE_ENV === 'development' ? (process.env.DEV_APP_URL ?? 'https://newsdash.concourse.codes') : (process.env.APP_URL ?? 'https://newsdash.concourse.codes');
   const fromEmail = process.env.NODE_ENV === 'development' ? (process.env.LOCAL_EMAIL_FROM ?? 'onboarding@resend.dev') : (process.env.EMAIL_FROM ?? 'onboarding@resend.dev');
 
+  // Trying this out, eventually want to parameterize this (11/30)
+  const tone = "fun"; // | "direct"
+
   try {
     const db = getAdminDb();
 
@@ -290,24 +332,24 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     );
 
     // ── 1b. Summarize each cached response with Gemini (sequential to stay within timeout) ──
+    // Dev Note (11/30): Hardcoding reverse of shortcut list as personally preferring the most local to be top
     const sections: ShortcutSection[] = [];
-    for (let i = 0; i < SHORTCUTS.length; i++) {
-      const shortcut = SHORTCUTS[i];
-      const snap = cacheSnapshots[i];
+    const NO_DATA_MESSAGE = 'No recent data available — open NewsDash to generate this week\'s content.';
 
-      if (!snap.exists) {
-        sections.push({ name: shortcut.name, icon: shortcut.icon, paragraph: 'No recent data available — open NewsDash to generate this week\'s content.' });
-        continue;
-      }
+    for (let i = SHORTCUTS.length - 1; i >= 0; i--) {
+      const { name, icon } = SHORTCUTS[i];
+      const entry = cacheSnapshots[i].data() as PromptCacheDoc | undefined; // undefined when the doc doesn't exist
+      const text = entry?.data?.text;
+      const generatedAt = entry?.updatedAt?.toDate().toLocaleString('en-US', {
+        month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+        timeZone: 'America/New_York', timeZoneName: 'short',
+      });
 
-      const entry = snap.data();
-      // Prefer textWithCitations so citation links are preserved in the summary; fall back through schema variants
-      const textWithCitations: string = entry?.data?.textWithCitations ?? entry?.textWithCitations ?? entry?.data?.text ?? entry?.text ?? '';
-      const paragraph = textWithCitations
-        ? await summarizeWithLLM(textWithCitations, shortcut.name)
-        : 'No content available for this category.';
+      const paragraph = text
+        ? await summarizeWithLLM(text, name, tone)
+        : NO_DATA_MESSAGE;
 
-      sections.push({ name: shortcut.name, icon: shortcut.icon, paragraph });
+      sections.push({ name, icon, paragraph, generatedAt });
     }
 
     // ── 2. Fetch all active subscribers ────────────────────────────────────

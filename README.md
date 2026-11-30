@@ -24,85 +24,12 @@ A modern single page application built with Vite, React, and TypeScript. Powered
 
 The Gemini client uses the **gemini-3.1-flash-lite** model with Google Search grounding enabled, allowing it to search the web and provide up-to-date information with citations.
 
-## Setup
 
-### Prerequisites
-- Node.js 18+
-- pnpm, npm, or yarn
+## Roadmap
 
-### Install
+A broad list of features that I hope to implement at somepoint soon or in the future.
 
-```sh
-# using pnpm (recommended)
-pnpm install
-
-# or npm
-npm install
-
-# or yarn
-yarn
-```
-
-### Environment
-Copy `.env.local.example` or create `.env.local` with:
-
-```sh
-# Google Gemini API Key (get from https://aistudio.google.com/apikey)
-VITE_GEMINI_API_KEY=your_gemini_api_key
-
-VITE_SITE_URL=http://localhost:5173
-VITE_SITE_TITLE=NewsDash
-```
-
-## Run
-
-```sh
-pnpm dev
-# npm run dev
-# yarn dev
-```
-
-Open http://localhost:5173.
-
-## Build & Preview
-
-```sh
-pnpm build
-pnpm preview
-```
-
-## Lint & Format
-
-```sh
-pnpm lint
-pnpm format
-```
-
-## API Client Architecture
-
-The application supports multiple AI providers through a unified interface:
-
-### Gemini Client (`src/lib/geminiClient.ts`)
-- Google Gemini 2.0 Flash with Google Search grounding
-- Real-time web search integration
-- Extracts search queries and grounding metadata
-- Configurable temperature, topP, topK parameters
-
-### Unified API Client (`src/lib/apiClient.ts`)
-- Auto-selects best available provider (Gemini → OpenRouter → stub)
-- Manual provider selection via `provider` parameter
-- Unified request/response types
-- Handles API key validation and error messaging
-
-## Project structure
-
-- `src/main.tsx`: App bootstrapping and router
-- `src/App.tsx`: Layout shell
-- `src/components/Header.tsx`: Top bar
-- `src/components/ChatPanel.tsx`: Simple chat UI wiring to `apiClient`
-- `src/components/NewsDashboard.tsx`: News display component
-- `src/lib/apiClient.ts`: Unified typed client with provider selection
-- `src/lib/geminiClient.ts`: Google Gemini with Search grounding
-- `vite.config.ts`, `tsconfig.json`: Build configuration
-- `.eslintrc.cjs`, `.prettierrc.json`: Tooling configuration
-
+- Topic Tracker - keep an eye on specific climate-related topics and keywords to track latest news updates over time
+- Historical Context - improve the AI response to build on existing knowledge about past events on certain topics
+- Prompt Customization per City and Region
+- Multi-LLM Use
