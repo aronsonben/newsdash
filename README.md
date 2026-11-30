@@ -31,5 +31,6 @@ A broad list of features that I hope to implement at somepoint soon or in the fu
 
 - Topic Tracker - keep an eye on specific climate-related topics and keywords to track latest news updates over time
 - Historical Context - improve the AI response to build on existing knowledge about past events on certain topics
+- Custom & Flexible Sources - allow users to pick & choose their own news sources to include, including support for smaller publications
 - Prompt Customization per City and Region
 - Multi-LLM Use
