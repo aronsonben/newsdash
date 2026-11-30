@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { Shortcut, HistoryEntry, PromptStats, QueryTopic } from 'src/types';
-import { statsClient, summarizeQueries } from '../lib/apiClient';
+import type { Shortcut, HistoryEntry, PromptStats, SummaryTopic, SummaryType } from 'src/types';
+import { statsClient, summarize } from '../lib/apiClient';
 import { readHistorySnapshot, writeHistorySnapshot, type HistorySnapshot } from '../lib/historyCache';
 import RunTimeline from './RunTimeline';
 import CitationChart from './CitationChart';
@@ -11,12 +11,11 @@ interface HistoryDashboardProps {
 }
 
 // Fails closed: VITE_VERCEL_ENV is only set when Vercel system env vars are exposed to the build.
-const SHOW_QUERY_SUMMARY = import.meta.env.DEV || import.meta.env.VITE_VERCEL_ENV === 'preview';
+const SHOW_SUMMARY = import.meta.env.DEV || import.meta.env.VITE_VERCEL_ENV === 'preview';
 
-interface QuerySummaryState {
-  promptId: string;
+interface SummaryState {
   status: 'idle' | 'loading' | 'done' | 'error';
-  topics?: QueryTopic[];
+  topics?: SummaryTopic[];
   error?: string;
 }
 
@@ -58,10 +57,73 @@ function formatDate(iso: string | null | undefined): string {
   return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
+/** Button plus result table that has Gemini group a prompt's queries or headings into topics; remount per prompt to reset. */
+function TopicSummary({ promptId, type, description, buttonLabel, countLabel, itemsDisabled }: {
+  promptId: string;
+  type: SummaryType;
+  description: string;
+  buttonLabel: string;
+  countLabel: string;
+  itemsDisabled: boolean;
+}) {
+  const [summary, setSummary] = useState<SummaryState>({ status: 'idle' });
+
+  /** Asks the server to group this prompt's recent items into topics, which it also upserts into prompt_stats. */
+  const handleSummarize = async () => {
+    if (itemsDisabled || summary.status === 'loading') return;
+    setSummary({ status: 'loading' });
+    try {
+      const topics = await summarize(promptId, type);
+      setSummary(topics.length > 0 ? { status: 'done', topics } : { status: 'error', error: 'No summary was returned.' });
+    } catch (err) {
+      setSummary({ status: 'error', error: err instanceof Error ? err.message : 'Failed to summarize.' });
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-1 justify-start mt-4 mb-8">
+      <label className="text-xs text-[rgb(var(--text-muted))] font-semibold">{description}</label>
+      <button
+        onClick={handleSummarize}
+        disabled={itemsDisabled || summary.status === 'loading'}
+        className="px-2 rounded-4xl text-sm font-semibold cursor-pointer hover:shadow-md bg-[rgb(var(--button-primary))] hover:bg-[rgb(var(--button-primary))]/50 transition-all duration-100 text-white disabled:opacity-50 disabled:cursor-not-allowed">
+        {summary.status === 'loading' ? 'Summarizing…' : buttonLabel}
+      </button>
+      {summary.status === 'done' && summary.topics && (
+        <table className="mt-2 w-full text-sm">
+          <thead>
+            <tr className="border-b text-left text-xs uppercase tracking-wide" style={{ borderColor: 'rgb(var(--border))', color: 'rgb(var(--text-muted))' }}>
+              <th className="py-1 font-semibold">Topic</th>
+              <th className="py-1 text-right font-semibold">{countLabel}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {summary.topics.map(({ topic, count, items }, i) => (
+              <tr key={`${topic}-${i}`} className="border-b align-top" style={{ borderColor: 'rgb(var(--border))' }}>
+                <td className="py-1.5 pr-3">
+                  <details>
+                    <summary className="cursor-pointer" style={{ color: 'rgb(var(--text-primary))' }}>{topic}</summary>
+                    <ul className="mt-1 ml-4 list-disc text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
+                      {items.map(item => <li key={item}>{item}</li>)}
+                    </ul>
+                  </details>
+                </td>
+                <td className="py-1.5 text-right tabular-nums font-semibold" style={{ color: 'rgb(var(--text-primary))' }}>{count}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {summary.status === 'error' && (
+        <p role="status" className="mt-2 text-xs" style={{ color: 'rgb(var(--text-muted))' }}>{summary.error}</p>
+      )}
+    </div>
+  );
+}
+
 /** Displays recent runs and shared source statistics, refreshing a compact local snapshot. */
 export default function HistoryDashboard({ shortcut }: HistoryDashboardProps) {
   const [state, setState] = useState<DashboardState | null>(null);
-  const [querySummary, setQuerySummary] = useState<QuerySummaryState>({ promptId: shortcut.id, status: 'idle' });
 
   useEffect(() => {
     let cancelled = false;
@@ -107,6 +169,7 @@ export default function HistoryDashboard({ shortcut }: HistoryDashboardProps) {
     : null;
   const allQueries = entries.flatMap(entry => entry.searchQueries ?? []);
   const queries = [...new Set(allQueries)];
+  const hasHeadings = entries.some(entry => (entry.textHeadings?.length ?? 0) > 0);
   const totalRuns = stats?.totalGenerations ?? 0;
   const totalCitations = Object.values(stats?.citationFrequency ?? {}).reduce((sum, n) => sum + n, 0);
   const uniqueSources = Object.keys(stats?.citationFrequency ?? {}).length;
@@ -118,23 +181,6 @@ export default function HistoryDashboard({ shortcut }: HistoryDashboardProps) {
     : '—';
   const loading = !current || current.loading;
   const hasHistory = !!stats || entries.length > 0;
-  // Ignore a summary that belongs to a previously selected prompt.
-  const summary: QuerySummaryState = querySummary.promptId === shortcut.id ? querySummary : { promptId: shortcut.id, status: 'idle' };
-
-  /** Asks the server to group this prompt's recent queries into topics, which it also upserts into prompt_stats. */
-  const handleSummarizeQueries = async () => {
-    if (allQueries.length === 0 || summary.status === 'loading') return;
-    const promptId = shortcut.id;
-    setQuerySummary({ promptId, status: 'loading' });
-    try {
-      const topics = await summarizeQueries(promptId);
-      setQuerySummary(topics.length > 0
-        ? { promptId, status: 'done', topics }
-        : { promptId, status: 'error', error: 'No summary was returned.' });
-    } catch (err) {
-      setQuerySummary({ promptId, status: 'error', error: err instanceof Error ? err.message : 'Failed to summarize queries.' });
-    }
-  };
 
   return (
     <div className="my-6 space-y-6">
@@ -214,6 +260,17 @@ export default function HistoryDashboard({ shortcut }: HistoryDashboardProps) {
           <section>
             <h3 className="text-lg font-semibold mb-3" style={{ color: 'rgb(var(--text-primary))' }}>Run History</h3>
             <RunTimeline entries={entries} totalRuns={stats?.totalGenerations} />
+            {SHOW_SUMMARY && (
+              <TopicSummary
+                key={shortcut.id}
+                promptId={shortcut.id}
+                type="topics"
+                description="Use this button to have Gemini group these run headings into broad climate news topics and count how often each came up:"
+                buttonLabel="Summarize Topics"
+                countLabel="Mentions"
+                itemsDisabled={!hasHeadings}
+              />
+            )}
           </section>
           <section className="border-t pt-4" style={{ borderColor: 'rgb(var(--border))' }}>
             <h3 className="text-lg font-semibold mb-3" style={{ color: 'rgb(var(--text-primary))' }}>Additional Details</h3>
@@ -234,44 +291,16 @@ export default function HistoryDashboard({ shortcut }: HistoryDashboardProps) {
                   This is a display of all search queries used for this prompt. 
                 </p>
                 <SearchQueryCloud queries={queries} />
-                {SHOW_QUERY_SUMMARY && (
-                <div className="flex flex-col gap-1 justify-start mt-4 mb-8">
-                  <label className="text-xs text-[rgb(var(--text-muted))] font-semibold">Use this button to have Gemini group these searches into topics and count how often each was searched:</label>
-                  <button
-                    onClick={handleSummarizeQueries}
-                    disabled={allQueries.length === 0 || summary.status === 'loading'}
-                    className="px-2 rounded-4xl text-sm font-semibold cursor-pointer hover:shadow-md bg-[rgb(var(--button-primary))] hover:bg-[rgb(var(--button-primary))]/50 transition-all duration-100 text-white disabled:opacity-50 disabled:cursor-not-allowed">
-                    {summary.status === 'loading' ? 'Summarizing…' : 'Summarize This'}
-                  </button>
-                  {summary.status === 'done' && summary.topics && (
-                    <table className="mt-2 w-full text-sm">
-                      <thead>
-                        <tr className="border-b text-left text-xs uppercase tracking-wide" style={{ borderColor: 'rgb(var(--border))', color: 'rgb(var(--text-muted))' }}>
-                          <th className="py-1 font-semibold">Topic</th>
-                          <th className="py-1 text-right font-semibold">Searches</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {summary.topics.map(({ topic, count, queries: topicQueries }, i) => (
-                          <tr key={`${topic}-${i}`} className="border-b align-top" style={{ borderColor: 'rgb(var(--border))' }}>
-                            <td className="py-1.5 pr-3">
-                              <details>
-                                <summary className="cursor-pointer" style={{ color: 'rgb(var(--text-primary))' }}>{topic}</summary>
-                                <ul className="mt-1 ml-4 list-disc text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
-                                  {topicQueries.map(q => <li key={q}>{q}</li>)}
-                                </ul>
-                              </details>
-                            </td>
-                            <td className="py-1.5 text-right tabular-nums font-semibold" style={{ color: 'rgb(var(--text-primary))' }}>{count}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
-                  {summary.status === 'error' && (
-                    <p role="status" className="mt-2 text-xs" style={{ color: 'rgb(var(--text-muted))' }}>{summary.error}</p>
-                  )}
-                </div>
+                {SHOW_SUMMARY && (
+                  <TopicSummary
+                    key={shortcut.id}
+                    promptId={shortcut.id}
+                    type="queries"
+                    description="Use this button to have Gemini group these searches into topics and count how often each was searched:"
+                    buttonLabel="Summarize This"
+                    countLabel="Searches"
+                    itemsDisabled={allQueries.length === 0}
+                  />
                 )}
               </section>
             </div>

@@ -79,11 +79,19 @@ export function serializeTimestamp(ts: Timestamp | undefined | null): { seconds:
   return ts ? { seconds: ts.seconds, nanoseconds: ts.nanoseconds } : null;
 }
 
-/** One Gemini-grouped search-query topic and how many searches fell under it. */
-export interface SummarizedSearchQuery {
+/** One Gemini-grouped topic and how many items (searches or headings) fell under it. */
+export interface SummarizedTopic {
   topic: string;
-  searches: number;
+  count: number;
 }
+
+export type SummaryKind = 'queries' | 'topics';
+
+// Each kind is stored in its own prompt_stats field; queries keep their original `searches` count key.
+const SUMMARY_STORAGE: Record<SummaryKind, { field: string; countKey: string }> = {
+  queries: { field: 'summarizedSearchQueries', countKey: 'searches' },
+  topics: { field: 'summarizedTopics', countKey: 'mentions' },
+};
 
 const MAX_SUMMARIZED_TOPICS = 100;
 
@@ -92,13 +100,12 @@ function topicKey(topic: string): string {
   return topic.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-/** Keeps only well-formed {topic, searches} entries from a stored value. */
-function parseSummarizedSearchQueries(value: unknown): SummarizedSearchQuery[] {
+/** Keeps only well-formed stored entries, mapping the kind-specific count key to `count`. */
+function parseSummarized(value: unknown, countKey: string): SummarizedTopic[] {
   if (!Array.isArray(value)) return [];
-  return value.filter(
-    (v): v is SummarizedSearchQuery =>
-      typeof v?.topic === 'string' && v.topic.trim() !== '' && Number.isInteger(v.searches) && v.searches > 0
-  );
+  return value
+    .filter((v) => typeof v?.topic === 'string' && v.topic.trim() !== '' && Number.isInteger(v[countKey]) && v[countKey] > 0)
+    .map((v) => ({ topic: v.topic as string, count: v[countKey] as number }));
 }
 
 /** Reads the search queries from the most recent history entries, the same window the history dashboard shows. */
@@ -115,43 +122,62 @@ export async function readRecentSearchQueries(shortcutId: string, runLimit = 10)
     .map((q) => q.trim().slice(0, 300));
 }
 
-/** Reads the stored topic summary from prompt_stats/{id}, or an empty list if none exists. */
-export async function readSummarizedSearchQueries(shortcutId: string): Promise<SummarizedSearchQuery[]> {
+/** Reads the text headings from the most recent history entries, the same window the history dashboard shows. */
+export async function readRecentHeadings(shortcutId: string, runLimit = 10): Promise<string[]> {
+  const snap = await getAdminDb()
+    .collection(`prompt_cache/${shortcutId}/history`)
+    .orderBy('capturedAt', 'desc')
+    .limit(runLimit)
+    .select('textHeadings')
+    .get();
+  return snap.docs
+    .flatMap((d) => (Array.isArray(d.data().textHeadings) ? (d.data().textHeadings as unknown[]) : []))
+    .filter((h): h is string => typeof h === 'string' && h.trim() !== '')
+    .map((h) => h.trim().slice(0, 300));
+}
+
+/** Reads the stored topic summary of the given kind from prompt_stats/{id}, or an empty list if none exists. */
+export async function readSummarized(shortcutId: string, kind: SummaryKind): Promise<SummarizedTopic[]> {
+  const { field, countKey } = SUMMARY_STORAGE[kind];
   const snap = await getAdminDb().doc(`prompt_stats/${shortcutId}`).get();
-  return parseSummarizedSearchQueries(snap.data()?.summarizedSearchQueries);
+  return parseSummarized(snap.data()?.[field], countKey);
 }
 
 /**
- * Upserts topics into prompt_stats/{id}.summarizedSearchQueries by normalized title: a matching topic's count
+ * Upserts topics into the kind's prompt_stats/{id} field by normalized title: a matching topic's count
  * is replaced (each summary covers the same recent window, so adding would double-count) and topics not in
  * this summary are kept. Returns the stored list.
  */
-export async function upsertSummarizedSearchQueries(
+export async function upsertSummarized(
   shortcutId: string,
-  incoming: SummarizedSearchQuery[]
-): Promise<SummarizedSearchQuery[]> {
+  kind: SummaryKind,
+  incoming: SummarizedTopic[]
+): Promise<SummarizedTopic[]> {
+  const { field, countKey } = SUMMARY_STORAGE[kind];
   const db = getAdminDb();
   const ref = db.doc(`prompt_stats/${shortcutId}`);
 
   // Collapse titles that normalize to the same key within this summary.
-  const fresh = new Map<string, SummarizedSearchQuery>();
+  const fresh = new Map<string, SummarizedTopic>();
   for (const t of incoming) {
     const key = topicKey(t.topic);
     if (!key) continue;
     const prior = fresh.get(key);
-    fresh.set(key, { topic: prior?.topic ?? t.topic, searches: (prior?.searches ?? 0) + t.searches });
+    fresh.set(key, { topic: prior?.topic ?? t.topic, count: (prior?.count ?? 0) + t.count });
   }
 
   return db.runTransaction(async (tx) => {
     const snap = await tx.get(ref);
-    const merged = new Map(
-      parseSummarizedSearchQueries(snap.data()?.summarizedSearchQueries).map((e) => [topicKey(e.topic), e])
-    );
+    const merged = new Map(parseSummarized(snap.data()?.[field], countKey).map((e) => [topicKey(e.topic), e]));
     for (const [key, t] of fresh) {
-      merged.set(key, { topic: merged.get(key)?.topic ?? t.topic, searches: t.searches });
+      merged.set(key, { topic: merged.get(key)?.topic ?? t.topic, count: t.count });
     }
-    const result = [...merged.values()].sort((a, b) => b.searches - a.searches).slice(0, MAX_SUMMARIZED_TOPICS);
-    tx.set(ref, { promptId: shortcutId, summarizedSearchQueries: result }, { merge: true });
+    const result = [...merged.values()].sort((a, b) => b.count - a.count).slice(0, MAX_SUMMARIZED_TOPICS);
+    tx.set(
+      ref,
+      { promptId: shortcutId, [field]: result.map((e) => ({ topic: e.topic, [countKey]: e.count })) },
+      { merge: true }
+    );
     return result;
   });
 }
