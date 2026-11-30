@@ -1,0 +1,1077 @@
+[
+  {
+    "id": "4YCmUGK2B5ci1YDzwR8I",
+    "capturedAt": "2026-10-19T00:46:10.616Z",
+    "promptId": "boston-climate-news-monthly",
+    "citations": [],
+    "searchQueries": [],
+    "textHeadings": [
+      "Coastal Resilience and Infrastructure Planning",
+      "Youth Engagement and Climate Action",
+      "️ Implementing the 2030 Climate Action Plan",
+      "Recognitions in Energy Efficiency",
+      "Focus on Climate Tech Innovation"
+    ]
+  },
+  {
+    "id": "6is4DSBosGEpWayB83MX",
+    "capturedAt": "2026-11-30T00:31:32.757Z",
+    "promptId": "boston-climate-news-monthly",
+    "citations": [
+      {
+        "title": "boston.gov",
+        "displayTitle": "boston.gov",
+        "citationCount": 4,
+        "firstAppearanceIndex": 908,
+        "firstAppearanceNormalized": 0.25570261898056884,
+        "avgAppearanceIndex": 1386
+      },
+      {
+        "title": "greenribboncommission.org",
+        "displayTitle": "greenribboncommission.org",
+        "citationCount": 3,
+        "firstAppearanceIndex": 1061,
+        "firstAppearanceNormalized": 0.29878907350042244,
+        "avgAppearanceIndex": 1212
+      },
+      {
+        "title": "legistar.com",
+        "displayTitle": "legistar.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 1584,
+        "firstAppearanceNormalized": 0.4460715291467192,
+        "avgAppearanceIndex": 1666
+      },
+      {
+        "title": "youtube.com",
+        "displayTitle": "youtube.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 1982,
+        "firstAppearanceNormalized": 0.5581526330611095,
+        "avgAppearanceIndex": 1982
+      },
+      {
+        "title": "harvard.edu",
+        "displayTitle": "harvard.edu",
+        "citationCount": 2,
+        "firstAppearanceIndex": 2302,
+        "firstAppearanceNormalized": 0.6482680934947902,
+        "avgAppearanceIndex": 2387
+      },
+      {
+        "title": "afampointofview.com",
+        "displayTitle": "afampointofview.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 2636,
+        "firstAppearanceNormalized": 0.7423261053224444,
+        "avgAppearanceIndex": 2636
+      },
+      {
+        "title": "allconferencealert.com",
+        "displayTitle": "allconferencealert.com",
+        "citationCount": 3,
+        "firstAppearanceIndex": 2983,
+        "firstAppearanceNormalized": 0.8400450577302169,
+        "avgAppearanceIndex": 3049
+      },
+      {
+        "title": "freeconferencealerts.com",
+        "displayTitle": "freeconferencealerts.com",
+        "citationCount": 3,
+        "firstAppearanceIndex": 3182,
+        "firstAppearanceNormalized": 0.896085609687412,
+        "avgAppearanceIndex": 3298
+      }
+    ],
+    "searchQueries": [
+      "Massachusetts climate policy news November 2026",
+      "Boston climate environment sustainability news November 2026",
+      "Boston environmental sustainability updates November 2026"
+    ],
+    "textHeadings": [
+      "️ Legislative Scramble for Energy Affordability",
+      "Coastal Resilience and Climate Adaptation",
+      "️ Urban Sustainability and Infrastructure Projects",
+      "AI, Data Centers, and Environmental Impact",
+      "Knowledge Sharing and Climate Innovation"
+    ]
+  },
+  {
+    "id": "KSSGdjTc9iAO0MCn0N99",
+    "capturedAt": "2026-08-24T20:36:40.555Z",
+    "promptId": "boston-climate-news-monthly",
+    "citations": [
+      {
+        "title": "boston.gov",
+        "displayTitle": "boston.gov",
+        "citationCount": 16,
+        "firstAppearanceIndex": 724,
+        "firstAppearanceNormalized": 0.05962773842859496,
+        "avgAppearanceIndex": 5245
+      },
+      {
+        "title": "lisc.org",
+        "displayTitle": "lisc.org",
+        "citationCount": 4,
+        "firstAppearanceIndex": 724,
+        "firstAppearanceNormalized": 0.05962773842859496,
+        "avgAppearanceIndex": 4063
+      },
+      {
+        "title": "forestadaptation.org",
+        "displayTitle": "forestadaptation.org",
+        "citationCount": 4,
+        "firstAppearanceIndex": 1858,
+        "firstAppearanceNormalized": 0.15302256629879757,
+        "avgAppearanceIndex": 4598
+      },
+      {
+        "title": "greenribboncommission.org",
+        "displayTitle": "greenribboncommission.org",
+        "citationCount": 4,
+        "firstAppearanceIndex": 1858,
+        "firstAppearanceNormalized": 0.15302256629879757,
+        "avgAppearanceIndex": 5407
+      },
+      {
+        "title": "bostongreenaction.org",
+        "displayTitle": "bostongreenaction.org",
+        "citationCount": 6,
+        "firstAppearanceIndex": 1858,
+        "firstAppearanceNormalized": 0.15302256629879757,
+        "avgAppearanceIndex": 5298
+      },
+      {
+        "title": "wgbh.org",
+        "displayTitle": "wgbh.org",
+        "citationCount": 2,
+        "firstAppearanceIndex": 2265,
+        "firstAppearanceNormalized": 0.18654257947619832,
+        "avgAppearanceIndex": 5273
+      },
+      {
+        "title": "nps.gov",
+        "displayTitle": "nps.gov",
+        "citationCount": 4,
+        "firstAppearanceIndex": 2433,
+        "firstAppearanceNormalized": 0.2003788502717839,
+        "avgAppearanceIndex": 6246
+      },
+      {
+        "title": "carbonneutralcities.org",
+        "displayTitle": "carbonneutralcities.org",
+        "citationCount": 6,
+        "firstAppearanceIndex": 3156,
+        "firstAppearanceNormalized": 0.25992422994564324,
+        "avgAppearanceIndex": 6426
+      },
+      {
+        "title": "bisnow.com",
+        "displayTitle": "bisnow.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 3376,
+        "firstAppearanceNormalized": 0.27804315598748147,
+        "avgAppearanceIndex": 6414
+      },
+      {
+        "title": "climatecentral.org",
+        "displayTitle": "climatecentral.org",
+        "citationCount": 6,
+        "firstAppearanceIndex": 3987,
+        "firstAppearanceNormalized": 0.3283643551309504,
+        "avgAppearanceIndex": 7232
+      },
+      {
+        "title": "climatech.live",
+        "displayTitle": "climatech.live",
+        "citationCount": 4,
+        "firstAppearanceIndex": 4957,
+        "firstAppearanceNormalized": 0.40825234722451,
+        "avgAppearanceIndex": 8220
+      },
+      {
+        "title": "bostonclimateweek.org",
+        "displayTitle": "bostonclimateweek.org",
+        "citationCount": 2,
+        "firstAppearanceIndex": 4957,
+        "firstAppearanceNormalized": 0.40825234722451,
+        "avgAppearanceIndex": 8103
+      },
+      {
+        "title": "legalnewsline.com",
+        "displayTitle": "legalnewsline.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 5515,
+        "firstAppearanceNormalized": 0.4542085323669906,
+        "avgAppearanceIndex": 8670
+      }
+    ],
+    "searchQueries": [
+      "Boston MA climate environment sustainability news last month",
+      "Boston environmental initiatives recent",
+      "Boston sustainability efforts August 2026",
+      "Massachusetts climate change news Boston area"
+    ],
+    "textHeadings": [
+      "️ Boston's 2030 Climate Action Plan Moves to Implementation",
+      "Coastal Resilience and Flood Protection Efforts Intensify",
+      "Advancements in Clean Energy and Decarbonization",
+      "️ Addressing Climate Change Impacts: Heat, Storms, and Ecosystems",
+      "️ Public Engagement and Accountability in Climate Action",
+      "️ Boston's 2030 Climate Action Plan: From Vision to Implementation",
+      "Bolstering Coastal Resilience and Flood Protection",
+      "Advancing Clean Energy and Decarbonization Efforts",
+      "️ Confronting Climate Change Impacts: Heat, Storms, and Ecosystems",
+      "️ Fostering Public Engagement and Ensuring Accountability in Climate Action"
+    ]
+  },
+  {
+    "id": "KljBYiTwP09RWRODr5Hr",
+    "capturedAt": "2026-08-24T20:38:59.066Z",
+    "promptId": "boston-climate-news-monthly",
+    "citations": [
+      {
+        "title": "youtube.com",
+        "displayTitle": "youtube.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 397,
+        "firstAppearanceNormalized": 0.10614973262032086,
+        "avgAppearanceIndex": 551
+      },
+      {
+        "title": "dredgewire.com",
+        "displayTitle": "dredgewire.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 397,
+        "firstAppearanceNormalized": 0.10614973262032086,
+        "avgAppearanceIndex": 397
+      },
+      {
+        "title": "commonwealthbeacon.org",
+        "displayTitle": "commonwealthbeacon.org",
+        "citationCount": 2,
+        "firstAppearanceIndex": 397,
+        "firstAppearanceNormalized": 0.10614973262032086,
+        "avgAppearanceIndex": 551
+      },
+      {
+        "title": "clf.org",
+        "displayTitle": "clf.org",
+        "citationCount": 2,
+        "firstAppearanceIndex": 397,
+        "firstAppearanceNormalized": 0.10614973262032086,
+        "avgAppearanceIndex": 676
+      },
+      {
+        "title": "bostongreenaction.org",
+        "displayTitle": "bostongreenaction.org",
+        "citationCount": 8,
+        "firstAppearanceIndex": 705,
+        "firstAppearanceNormalized": 0.18850267379679145,
+        "avgAppearanceIndex": 2691
+      },
+      {
+        "title": "boston.gov",
+        "displayTitle": "boston.gov",
+        "citationCount": 9,
+        "firstAppearanceIndex": 1328,
+        "firstAppearanceNormalized": 0.35508021390374334,
+        "avgAppearanceIndex": 1775
+      },
+      {
+        "title": "bisnow.com",
+        "displayTitle": "bisnow.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 2736,
+        "firstAppearanceNormalized": 0.7315508021390374,
+        "avgAppearanceIndex": 2736
+      }
+    ],
+    "searchQueries": [
+      "Boston climate news July 2026 August 2026",
+      "Boston environment news July 2026 August 2026",
+      "Boston sustainability news July 2026 August 2026",
+      "Boston climate resilience July 2026 August 2026"
+    ],
+    "textHeadings": [
+      "Coastal Resilience and Flood Protection Plans Unveiled",
+      "Heat Advisories and Enhanced Preparedness",
+      "Advancements in Clean Energy and Building Decarbonization",
+      "Ongoing Efforts for PFAS Protection"
+    ]
+  },
+  {
+    "id": "NsTFtTUpMnIAfwoHasVB",
+    "capturedAt": "2026-08-24T20:35:22.332Z",
+    "promptId": "boston-climate-news-monthly",
+    "citations": [
+      {
+        "title": "boston.gov",
+        "displayTitle": "boston.gov",
+        "citationCount": 10,
+        "firstAppearanceIndex": 1084,
+        "firstAppearanceNormalized": 0.1976298997265269,
+        "avgAppearanceIndex": 3048
+      },
+      {
+        "title": "greenribboncommission.org",
+        "displayTitle": "greenribboncommission.org",
+        "citationCount": 9,
+        "firstAppearanceIndex": 1084,
+        "firstAppearanceNormalized": 0.1976298997265269,
+        "avgAppearanceIndex": 2685
+      },
+      {
+        "title": "bostongreenaction.org",
+        "displayTitle": "bostongreenaction.org",
+        "citationCount": 3,
+        "firstAppearanceIndex": 2127,
+        "firstAppearanceNormalized": 0.3877848678213309,
+        "avgAppearanceIndex": 2434
+      },
+      {
+        "title": "sierraclub.org",
+        "displayTitle": "sierraclub.org",
+        "citationCount": 1,
+        "firstAppearanceIndex": 4914,
+        "firstAppearanceNormalized": 0.895897903372835,
+        "avgAppearanceIndex": 4914
+      }
+    ],
+    "searchQueries": [
+      "latest climate environment sustainability news Boston MA past month",
+      "Boston MA environmental initiatives recent",
+      "Boston climate action plan updates"
+    ],
+    "textHeadings": [
+      "Executive Summary",
+      "️ Boston's 2030 Climate Action Plan in Implementation",
+      "Bolstering Coastal Resilience and Flood Defenses",
+      "️ Exploring Thermal Energy Networks for Decarbonization",
+      "️ Advancing Air Quality Through Community Initiatives",
+      "Decarbonizing Buildings and Promoting Energy Efficiency"
+    ]
+  },
+  {
+    "id": "PylTtBrrscOW7geGHH1z",
+    "capturedAt": "2026-09-29T21:13:22.910Z",
+    "promptId": "boston-climate-news-monthly",
+    "citations": [
+      {
+        "title": "caughtindot.com",
+        "displayTitle": "caughtindot.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 383,
+        "firstAppearanceNormalized": 0.10725287034444134,
+        "avgAppearanceIndex": 447
+      },
+      {
+        "title": "caughtinsouthie.com",
+        "displayTitle": "caughtinsouthie.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 383,
+        "firstAppearanceNormalized": 0.10725287034444134,
+        "avgAppearanceIndex": 447
+      },
+      {
+        "title": "boston.gov",
+        "displayTitle": "boston.gov",
+        "citationCount": 2,
+        "firstAppearanceIndex": 510,
+        "firstAppearanceNormalized": 0.1428171380565668,
+        "avgAppearanceIndex": 820
+      },
+      {
+        "title": "wgbh.org",
+        "displayTitle": "wgbh.org",
+        "citationCount": 1,
+        "firstAppearanceIndex": 667,
+        "firstAppearanceNormalized": 0.18678241388966677,
+        "avgAppearanceIndex": 667
+      },
+      {
+        "title": "smartcitiesdive.com",
+        "displayTitle": "smartcitiesdive.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 1130,
+        "firstAppearanceNormalized": 0.3164379725567068,
+        "avgAppearanceIndex": 1225
+      },
+      {
+        "title": "youtube.com",
+        "displayTitle": "youtube.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 1319,
+        "firstAppearanceNormalized": 0.36936432371884625,
+        "avgAppearanceIndex": 1319
+      },
+      {
+        "title": "greenribboncommission.org",
+        "displayTitle": "greenribboncommission.org",
+        "citationCount": 4,
+        "firstAppearanceIndex": 1504,
+        "firstAppearanceNormalized": 0.4211705404648558,
+        "avgAppearanceIndex": 1693
+      },
+      {
+        "title": "mit.edu",
+        "displayTitle": "mit.edu",
+        "citationCount": 2,
+        "firstAppearanceIndex": 2118,
+        "firstAppearanceNormalized": 0.5931111733408009,
+        "avgAppearanceIndex": 2118
+      },
+      {
+        "title": "amherstindy.org",
+        "displayTitle": "amherstindy.org",
+        "citationCount": 2,
+        "firstAppearanceIndex": 2657,
+        "firstAppearanceNormalized": 0.7440492859143097,
+        "avgAppearanceIndex": 2772
+      },
+      {
+        "title": "asla.org",
+        "displayTitle": "asla.org",
+        "citationCount": 3,
+        "firstAppearanceIndex": 3234,
+        "firstAppearanceNormalized": 0.905628675441053,
+        "avgAppearanceIndex": 3275
+      }
+    ],
+    "searchQueries": [
+      "Boston sustainability initiatives news September 2026",
+      "environmental news Boston metro area September 2026",
+      "Boston MA climate environment sustainability news September 2026",
+      "Boston climate resilience projects September 2026"
+    ],
+    "textHeadings": [
+      "Recent Coastal Storm Impact",
+      "️ Scaling Coastal Resilience Infrastructure",
+      "Institutional Decarbonization and Leadership",
+      "️ Climate Advocacy and Policy Transparency",
+      "Urban Green Space Innovation"
+    ]
+  },
+  {
+    "id": "QZeUrlQLDvCRtpFbUVnV",
+    "capturedAt": "2026-10-05T00:53:14.556Z",
+    "promptId": "boston-climate-news-monthly",
+    "citations": [
+      {
+        "title": "greenribboncommission.org",
+        "displayTitle": "greenribboncommission.org",
+        "citationCount": 6,
+        "firstAppearanceIndex": 209,
+        "firstAppearanceNormalized": 0.05466910803034266,
+        "avgAppearanceIndex": 776
+      },
+      {
+        "title": "boston.gov",
+        "displayTitle": "boston.gov",
+        "citationCount": 5,
+        "firstAppearanceIndex": 407,
+        "firstAppearanceNormalized": 0.10646089458540413,
+        "avgAppearanceIndex": 1331
+      },
+      {
+        "title": "youtube.com",
+        "displayTitle": "youtube.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 407,
+        "firstAppearanceNormalized": 0.10646089458540413,
+        "avgAppearanceIndex": 407
+      },
+      {
+        "title": "commonwealthbeacon.org",
+        "displayTitle": "commonwealthbeacon.org",
+        "citationCount": 2,
+        "firstAppearanceIndex": 610,
+        "firstAppearanceNormalized": 0.1595605545383207,
+        "avgAppearanceIndex": 684
+      },
+      {
+        "title": "smartcitiesdive.com",
+        "displayTitle": "smartcitiesdive.com",
+        "citationCount": 3,
+        "firstAppearanceIndex": 610,
+        "firstAppearanceNormalized": 0.1595605545383207,
+        "avgAppearanceIndex": 1686
+      },
+      {
+        "title": "ebiconsulting.com",
+        "displayTitle": "ebiconsulting.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 1342,
+        "firstAppearanceNormalized": 0.35103321998430553,
+        "avgAppearanceIndex": 1414
+      },
+      {
+        "title": "morningstar.com",
+        "displayTitle": "morningstar.com",
+        "citationCount": 3,
+        "firstAppearanceIndex": 1966,
+        "firstAppearanceNormalized": 0.5142558200366204,
+        "avgAppearanceIndex": 2136
+      },
+      {
+        "title": "bostongreenaction.org",
+        "displayTitle": "bostongreenaction.org",
+        "citationCount": 2,
+        "firstAppearanceIndex": 2529,
+        "firstAppearanceNormalized": 0.6615223646351033,
+        "avgAppearanceIndex": 2622
+      },
+      {
+        "title": "northeastern.edu",
+        "displayTitle": "northeastern.edu",
+        "citationCount": 1,
+        "firstAppearanceIndex": 2933,
+        "firstAppearanceNormalized": 0.7671985351817944,
+        "avgAppearanceIndex": 2933
+      },
+      {
+        "title": "boston25news.com",
+        "displayTitle": "boston25news.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 3242,
+        "firstAppearanceNormalized": 0.8480251111692388,
+        "avgAppearanceIndex": 3242
+      },
+      {
+        "title": "govly.com",
+        "displayTitle": "govly.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 3242,
+        "firstAppearanceNormalized": 0.8480251111692388,
+        "avgAppearanceIndex": 3329
+      }
+    ],
+    "searchQueries": [
+      "Boston environmental policy updates September 2026",
+      "Boston climate environment sustainability news September 2026",
+      "Boston climate resilience news October 2026"
+    ],
+    "textHeadings": [
+      "Coastal Resilience & Storm Risk Management",
+      "Building Decarbonization & Compliance",
+      "️ Circular Economy & Waste Policy",
+      "Climate Planning & Data Transparency",
+      "Emerging Federal Policy & Data Centers"
+    ]
+  },
+  {
+    "id": "RhxAs77QOhyIOq0nCzbO",
+    "capturedAt": "2026-10-05T19:20:31.324Z",
+    "promptId": "boston-climate-news-monthly",
+    "citations": [
+      {
+        "title": "bostongreenaction.org",
+        "displayTitle": "bostongreenaction.org",
+        "citationCount": 6,
+        "firstAppearanceIndex": 309,
+        "firstAppearanceNormalized": 0.06465787821720025,
+        "avgAppearanceIndex": 2822
+      },
+      {
+        "title": "youtube.com",
+        "displayTitle": "youtube.com",
+        "citationCount": 6,
+        "firstAppearanceIndex": 309,
+        "firstAppearanceNormalized": 0.06465787821720025,
+        "avgAppearanceIndex": 971
+      },
+      {
+        "title": "smartcitiesdive.com",
+        "displayTitle": "smartcitiesdive.com",
+        "citationCount": 4,
+        "firstAppearanceIndex": 309,
+        "firstAppearanceNormalized": 0.06465787821720025,
+        "avgAppearanceIndex": 1251
+      },
+      {
+        "title": "greenribboncommission.org",
+        "displayTitle": "greenribboncommission.org",
+        "citationCount": 2,
+        "firstAppearanceIndex": 1133,
+        "firstAppearanceNormalized": 0.23707888679640093,
+        "avgAppearanceIndex": 1611
+      },
+      {
+        "title": "boston.gov",
+        "displayTitle": "boston.gov",
+        "citationCount": 7,
+        "firstAppearanceIndex": 1385,
+        "firstAppearanceNormalized": 0.28980958359489434,
+        "avgAppearanceIndex": 2170
+      },
+      {
+        "title": "caughtinsouthie.com",
+        "displayTitle": "caughtinsouthie.com",
+        "citationCount": 4,
+        "firstAppearanceIndex": 2315,
+        "firstAppearanceNormalized": 0.4844109646369533,
+        "avgAppearanceIndex": 2623
+      },
+      {
+        "title": "neponset.org",
+        "displayTitle": "neponset.org",
+        "citationCount": 1,
+        "firstAppearanceIndex": 2751,
+        "firstAppearanceNormalized": 0.5756434400502197,
+        "avgAppearanceIndex": 2751
+      },
+      {
+        "title": "mit.edu",
+        "displayTitle": "mit.edu",
+        "citationCount": 1,
+        "firstAppearanceIndex": 3709,
+        "firstAppearanceNormalized": 0.7761037874032224,
+        "avgAppearanceIndex": 3709
+      },
+      {
+        "title": "asla.org",
+        "displayTitle": "asla.org",
+        "citationCount": 3,
+        "firstAppearanceIndex": 3977,
+        "firstAppearanceNormalized": 0.8321824649508265,
+        "avgAppearanceIndex": 4249
+      }
+    ],
+    "searchQueries": [
+      "Boston climate resilience news September 2026",
+      "latest climate environment sustainability news Boston MA metro area September 2026 October 2026",
+      "environmental policy updates Boston MA October 2026",
+      "sustainability initiatives Boston metro area September 2026"
+    ],
+    "textHeadings": [
+      "Coastal Resilience and Flood Protection",
+      "Building Decarbonization & BERDO Compliance",
+      "Adapting to Extreme Weather",
+      "Youth and Community-Led Innovation",
+      "Urban Design and Nature-Based Solutions"
+    ]
+  },
+  {
+    "id": "RstjhdC75d6O1avbRYjk",
+    "capturedAt": "2026-11-16T00:34:04.428Z",
+    "promptId": "boston-climate-news-monthly",
+    "citations": [
+      {
+        "title": "mass.gov",
+        "displayTitle": "mass.gov",
+        "citationCount": 2,
+        "firstAppearanceIndex": 255,
+        "firstAppearanceNormalized": 0.09662751042061386,
+        "avgAppearanceIndex": 318
+      },
+      {
+        "title": "commonwealthbeacon.org",
+        "displayTitle": "commonwealthbeacon.org",
+        "citationCount": 4,
+        "firstAppearanceIndex": 632,
+        "firstAppearanceNormalized": 0.23948465327775673,
+        "avgAppearanceIndex": 684
+      },
+      {
+        "title": "environmentalleague.org",
+        "displayTitle": "environmentalleague.org",
+        "citationCount": 1,
+        "firstAppearanceIndex": 979,
+        "firstAppearanceNormalized": 0.37097385373247443,
+        "avgAppearanceIndex": 979
+      },
+      {
+        "title": "boston.gov",
+        "displayTitle": "boston.gov",
+        "citationCount": 4,
+        "firstAppearanceIndex": 1174,
+        "firstAppearanceNormalized": 0.44486547934823795,
+        "avgAppearanceIndex": 1238
+      },
+      {
+        "title": "youtube.com",
+        "displayTitle": "youtube.com",
+        "citationCount": 4,
+        "firstAppearanceIndex": 1481,
+        "firstAppearanceNormalized": 0.5611974232663888,
+        "avgAppearanceIndex": 1635
+      },
+      {
+        "title": "indiatimes.com",
+        "displayTitle": "indiatimes.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 1687,
+        "firstAppearanceNormalized": 0.6392572944297082,
+        "avgAppearanceIndex": 1687
+      },
+      {
+        "title": "themirror.com",
+        "displayTitle": "themirror.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 1687,
+        "firstAppearanceNormalized": 0.6392572944297082,
+        "avgAppearanceIndex": 1687
+      },
+      {
+        "title": "climatecentral.org",
+        "displayTitle": "climatecentral.org",
+        "citationCount": 1,
+        "firstAppearanceIndex": 1889,
+        "firstAppearanceNormalized": 0.715801439939371,
+        "avgAppearanceIndex": 1889
+      },
+      {
+        "title": "allconferencealert.com",
+        "displayTitle": "allconferencealert.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 2161,
+        "firstAppearanceNormalized": 0.8188707843880257,
+        "avgAppearanceIndex": 2313
+      },
+      {
+        "title": "exploreboston.com",
+        "displayTitle": "exploreboston.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 2271,
+        "firstAppearanceNormalized": 0.8605532398635847,
+        "avgAppearanceIndex": 2271
+      },
+      {
+        "title": "oceanhousegloucester.com",
+        "displayTitle": "oceanhousegloucester.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 2271,
+        "firstAppearanceNormalized": 0.8605532398635847,
+        "avgAppearanceIndex": 2271
+      }
+    ],
+    "searchQueries": [
+      "Boston climate environment sustainability news October 16 2026 to November 16 2026",
+      "Boston environmental policy updates November 2026",
+      "latest climate news Boston metro area November 2026",
+      "sustainability initiatives Boston November 2026"
+    ],
+    "textHeadings": [
+      "️ Leadership Transition in Climate Policy",
+      "Winter Energy Security & Market Uncertainty",
+      "️ BERDO 2.0 and Building Decarbonization",
+      "️ Unseasonable Weather Patterns",
+      "Climate Innovation & Networking"
+    ]
+  },
+  {
+    "id": "X0MgmChJ2jxeJLfA7IZd",
+    "capturedAt": "2026-08-24T20:33:00.348Z",
+    "promptId": "boston-climate-news-monthly",
+    "citations": [
+      {
+        "title": "bostongreenaction.org",
+        "displayTitle": "bostongreenaction.org",
+        "citationCount": 6,
+        "firstAppearanceIndex": 354,
+        "firstAppearanceNormalized": 0.07211244652678753,
+        "avgAppearanceIndex": 1217
+      },
+      {
+        "title": "commonwealthbeacon.org",
+        "displayTitle": "commonwealthbeacon.org",
+        "citationCount": 1,
+        "firstAppearanceIndex": 516,
+        "firstAppearanceNormalized": 0.10511305764921573,
+        "avgAppearanceIndex": 516
+      },
+      {
+        "title": "youtube.com",
+        "displayTitle": "youtube.com",
+        "citationCount": 3,
+        "firstAppearanceIndex": 516,
+        "firstAppearanceNormalized": 0.10511305764921573,
+        "avgAppearanceIndex": 693
+      },
+      {
+        "title": "bu.edu",
+        "displayTitle": "bu.edu",
+        "citationCount": 3,
+        "firstAppearanceIndex": 1389,
+        "firstAppearanceNormalized": 0.2829496842534121,
+        "avgAppearanceIndex": 1580
+      },
+      {
+        "title": "boston.gov",
+        "displayTitle": "boston.gov",
+        "citationCount": 3,
+        "firstAppearanceIndex": 1878,
+        "firstAppearanceNormalized": 0.3825626400488898,
+        "avgAppearanceIndex": 3698
+      },
+      {
+        "title": "greenribboncommission.org",
+        "displayTitle": "greenribboncommission.org",
+        "citationCount": 3,
+        "firstAppearanceIndex": 2366,
+        "firstAppearanceNormalized": 0.4819718883683031,
+        "avgAppearanceIndex": 2557
+      },
+      {
+        "title": "climatech.live",
+        "displayTitle": "climatech.live",
+        "citationCount": 2,
+        "firstAppearanceIndex": 3193,
+        "firstAppearanceNormalized": 0.6504379710735384,
+        "avgAppearanceIndex": 3247
+      },
+      {
+        "title": "massfoundersnetwork.org",
+        "displayTitle": "massfoundersnetwork.org",
+        "citationCount": 2,
+        "firstAppearanceIndex": 3300,
+        "firstAppearanceNormalized": 0.6722346710124262,
+        "avgAppearanceIndex": 3403
+      },
+      {
+        "title": "climate-week.org",
+        "displayTitle": "climate-week.org",
+        "citationCount": 1,
+        "firstAppearanceIndex": 3700,
+        "firstAppearanceNormalized": 0.7537176614381748,
+        "avgAppearanceIndex": 3700
+      },
+      {
+        "title": "smartcitiesdive.com",
+        "displayTitle": "smartcitiesdive.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 4061,
+        "firstAppearanceNormalized": 0.8272560602974129,
+        "avgAppearanceIndex": 4146
+      }
+    ],
+    "searchQueries": [
+      "latest climate environment sustainability news Boston MA metro area last month",
+      "Boston climate change initiatives July August 2026",
+      "Boston environmental news July August 2026"
+    ],
+    "textHeadings": [
+      "Coastal Resilience and Flood Defense",
+      "Addressing Extreme Heat and Air Quality",
+      "Advancing Clean Energy and Thermal Networks",
+      "Boston Climate Week and Community Engagement",
+      "️ Climate Action Planning and Governance"
+    ]
+  },
+  {
+    "id": "YtVzFxDmvEEbIVdOqMfd",
+    "capturedAt": "2026-10-12T00:55:58.953Z",
+    "promptId": "boston-climate-news-monthly",
+    "citations": [
+      {
+        "title": "boston.gov",
+        "displayTitle": "boston.gov",
+        "citationCount": 7,
+        "firstAppearanceIndex": 449,
+        "firstAppearanceNormalized": 0.09995547640249332,
+        "avgAppearanceIndex": 1998
+      },
+      {
+        "title": "greenribboncommission.org",
+        "displayTitle": "greenribboncommission.org",
+        "citationCount": 3,
+        "firstAppearanceIndex": 573,
+        "firstAppearanceNormalized": 0.12756010685663402,
+        "avgAppearanceIndex": 762
+      },
+      {
+        "title": "smartcitiesdive.com",
+        "displayTitle": "smartcitiesdive.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 745,
+        "firstAppearanceNormalized": 0.16585040071237755,
+        "avgAppearanceIndex": 857
+      },
+      {
+        "title": "youtube.com",
+        "displayTitle": "youtube.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 745,
+        "firstAppearanceNormalized": 0.16585040071237755,
+        "avgAppearanceIndex": 745
+      },
+      {
+        "title": "dailyfreepress.com",
+        "displayTitle": "dailyfreepress.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 1433,
+        "firstAppearanceNormalized": 0.31901157613535175,
+        "avgAppearanceIndex": 1612
+      },
+      {
+        "title": "utilitydive.com",
+        "displayTitle": "utilitydive.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 1433,
+        "firstAppearanceNormalized": 0.31901157613535175,
+        "avgAppearanceIndex": 1513
+      },
+      {
+        "title": "substack.com",
+        "displayTitle": "substack.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 2553,
+        "firstAppearanceNormalized": 0.5683437221727515,
+        "avgAppearanceIndex": 2664
+      },
+      {
+        "title": "climatech.live",
+        "displayTitle": "climatech.live",
+        "citationCount": 1,
+        "firstAppearanceIndex": 3922,
+        "firstAppearanceNormalized": 0.8731077471059662,
+        "avgAppearanceIndex": 3922
+      },
+      {
+        "title": "harvard.edu",
+        "displayTitle": "harvard.edu",
+        "citationCount": 1,
+        "firstAppearanceIndex": 3922,
+        "firstAppearanceNormalized": 0.8731077471059662,
+        "avgAppearanceIndex": 3922
+      },
+      {
+        "title": "climateactionbrookline.org",
+        "displayTitle": "climateactionbrookline.org",
+        "citationCount": 3,
+        "firstAppearanceIndex": 4014,
+        "firstAppearanceNormalized": 0.8935886019590383,
+        "avgAppearanceIndex": 4098
+      },
+      {
+        "title": "northeastern.edu",
+        "displayTitle": "northeastern.edu",
+        "citationCount": 1,
+        "firstAppearanceIndex": 4267,
+        "firstAppearanceNormalized": 0.9499109528049866,
+        "avgAppearanceIndex": 4267
+      }
+    ],
+    "searchQueries": [
+      "latest climate environment sustainability news Boston MA September October 2026",
+      "sustainability initiatives Boston MA news October 2026",
+      "Boston climate resilience projects news October 2026",
+      "environmental policy updates Boston metro area September 2026"
+    ],
+    "textHeadings": [
+      "Coastal Resilience & Infrastructure",
+      "Energy Policy & Emergency Measures",
+      "Decarbonization in the Built Environment",
+      "Sustainable Transportation Expansion",
+      "Emerging Climate Tech & Research"
+    ]
+  },
+  {
+    "id": "qZrHIWjuFKBYXdkF6mMT",
+    "capturedAt": "2026-11-23T00:30:25.444Z",
+    "promptId": "boston-climate-news-monthly",
+    "citations": [
+      {
+        "title": "iberkshires.com",
+        "displayTitle": "iberkshires.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 293,
+        "firstAppearanceNormalized": 0.08579795021961932,
+        "avgAppearanceIndex": 357
+      },
+      {
+        "title": "commonwealthbeacon.org",
+        "displayTitle": "commonwealthbeacon.org",
+        "citationCount": 7,
+        "firstAppearanceIndex": 420,
+        "firstAppearanceNormalized": 0.12298682284040996,
+        "avgAppearanceIndex": 1158
+      },
+      {
+        "title": "harvard.edu",
+        "displayTitle": "harvard.edu",
+        "citationCount": 6,
+        "firstAppearanceIndex": 811,
+        "firstAppearanceNormalized": 0.23748169838945826,
+        "avgAppearanceIndex": 1045
+      },
+      {
+        "title": "environmentalleague.org",
+        "displayTitle": "environmentalleague.org",
+        "citationCount": 2,
+        "firstAppearanceIndex": 1936,
+        "firstAppearanceNormalized": 0.5669106881405563,
+        "avgAppearanceIndex": 1936
+      },
+      {
+        "title": "boston.gov",
+        "displayTitle": "boston.gov",
+        "citationCount": 1,
+        "firstAppearanceIndex": 2207,
+        "firstAppearanceNormalized": 0.6462664714494876,
+        "avgAppearanceIndex": 2207
+      },
+      {
+        "title": "burohappold.com",
+        "displayTitle": "burohappold.com",
+        "citationCount": 1,
+        "firstAppearanceIndex": 2207,
+        "firstAppearanceNormalized": 0.6462664714494876,
+        "avgAppearanceIndex": 2207
+      },
+      {
+        "title": "bisnow.com",
+        "displayTitle": "bisnow.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 2325,
+        "firstAppearanceNormalized": 0.6808199121522694,
+        "avgAppearanceIndex": 2325
+      },
+      {
+        "title": "greenribboncommission.org",
+        "displayTitle": "greenribboncommission.org",
+        "citationCount": 3,
+        "firstAppearanceIndex": 2325,
+        "firstAppearanceNormalized": 0.6808199121522694,
+        "avgAppearanceIndex": 2491
+      },
+      {
+        "title": "350.org",
+        "displayTitle": "350.org",
+        "citationCount": 3,
+        "firstAppearanceIndex": 2858,
+        "firstAppearanceNormalized": 0.8368960468521229,
+        "avgAppearanceIndex": 3033
+      },
+      {
+        "title": "cbsnews.com",
+        "displayTitle": "cbsnews.com",
+        "citationCount": 2,
+        "firstAppearanceIndex": 2858,
+        "firstAppearanceNormalized": 0.8368960468521229,
+        "avgAppearanceIndex": 2956
+      },
+      {
+        "title": "loe.org",
+        "displayTitle": "loe.org",
+        "citationCount": 1,
+        "firstAppearanceIndex": 3188,
+        "firstAppearanceNormalized": 0.9335285505124451,
+        "avgAppearanceIndex": 3188
+      }
+    ],
+    "searchQueries": [
+      "Boston climate policy news November 2026",
+      "Boston MA climate environment sustainability news October November 2026",
+      "Boston sustainability news November 2026",
+      "environmental initiatives Boston metro area late 2026"
+    ],
+    "textHeadings": [
+      "️ Leadership Transition in State Climate Office",
+      "Energy Consumption and AI Infrastructure",
+      "️ Offshore Wind and Energy Outlook",
+      "️ Built Environment and Climate Resilience",
+      "Global Context: COP31"
+    ]
+  }
+]

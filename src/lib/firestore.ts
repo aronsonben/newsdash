@@ -72,3 +72,9 @@ export async function deleteUserBlock(userId: string, blockId: string): Promise<
     console.error("[firestore] Failed to save block for user: ", userId);
   }
 }
+
+
+/** ***********************************************
+ *  ****** MISC. **********************************
+ *  *********************************************** */
+

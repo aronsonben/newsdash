@@ -111,8 +111,6 @@ async function writeHistoryAndStats(shortcutId: string, data: GeneratedNews): Pr
       promptId: shortcutId,
       totalGenerations: FieldValue.increment(1),
       lastUpdatedAt: now,
-      ...(searchQueries.length > 0 ? { allSearchQueries: FieldValue.arrayUnion(...searchQueries) } : {}),
-      ...(textHeadings.length > 0 ? { allHeadings: FieldValue.arrayUnion(...textHeadings) } : {}),
       ...(citations.length > 0 ? { citationFrequency, citationFirstAppearanceSum, citationGenerationCount } : {}),
     },
     { merge: true }

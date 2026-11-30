@@ -111,14 +111,10 @@ export interface CitationSummary {
   title: string;                   // normalized key (lowercase, trimmed)
   displayTitle: string;            // original for display
   citationCount: number;
-  firstAppearanceIndex: number;    // raw char offset
-  firstAppearanceNormalized: number; // 0.0–1.0 relative to response length
-  avgAppearanceIndex: number;
 }
 
 export interface HistoryEntry {
-  capturedAt: Timestamp;
-  promptId: string;                // denormalized for easier cross-collection queries
+  capturedAt: string | null;
   citations: CitationSummary[];    // pre-processed, replaces raw groundingChunks/Supports
   searchQueries: string[];         // straight from GeminiGenerateResponse
   textHeadings: string[];          // extracted markdown headings, emoji stripped
@@ -128,13 +124,10 @@ export interface HistoryEntry {
 export interface PromptStats {
   promptId: string;
   totalGenerations: number;
-  lastUpdatedAt: Timestamp;
+  lastUpdatedAt: string | null;
   // keyed by CitationSummary.title
   citationFrequency: Record<string, number>;       // sum of citationCount across all generations
-  citationFirstAppearanceAvg: Record<string, number>; // rolling avg of firstAppearanceNormalized
   citationGenerationCount: Record<string, number>; // how many generations this source appeared in
-  allSearchQueries: string[];                      // cumulative arrayUnion
-  headingFrequency: Record<string, number>;        // sum across all generations
 }
 
 

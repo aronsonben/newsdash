@@ -92,8 +92,7 @@ export const statsClient = {
   async readStats(promptId: string): Promise<PromptStats | null> {
     const res = await fetch(`/api/stats-read?promptId=${encodeURIComponent(promptId)}`);
     if (!res.ok) {
-      console.error('[statsClient.readStats] API error', res.status);
-      return null;
+      throw new Error(`Failed to load stats (${res.status})`);
     }
     const data = await res.json();
     return data.status === 'ok' ? (data.stats as PromptStats) : null;
@@ -105,8 +104,7 @@ export const statsClient = {
       `/api/history-read?promptId=${encodeURIComponent(promptId)}&limit=${historyLimit}`
     );
     if (!res.ok) {
-      console.error('[statsClient.readHistory] API error', res.status);
-      return [];
+      throw new Error(`Failed to load history (${res.status})`);
     }
     const data = await res.json();
     return (data.entries ?? []) as HistoryEntry[];

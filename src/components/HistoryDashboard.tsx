@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Shortcut, PromptStats, HistoryEntry } from 'src/types';
+import type { Shortcut, HistoryEntry, PromptStats } from 'src/types';
 import { statsClient } from '../lib/apiClient';
+import { readHistorySnapshot, writeHistorySnapshot, type HistorySnapshot } from '../lib/historyCache';
 import RunTimeline from './RunTimeline';
 import CitationChart from './CitationChart';
 import SearchQueryCloud from './SearchQueryCloud';
@@ -9,101 +10,129 @@ interface HistoryDashboardProps {
   shortcut: Shortcut;
 }
 
-type Section = {
-  id: string;
-  label: string;
-  render: () => React.ReactNode;
-};
+interface DashboardState {
+  promptId: string;
+  snapshot: HistorySnapshot | null;
+  loading: boolean;
+  error: boolean;
+}
 
-/** Builds a display-title lookup map from the loaded history entries */
+/** Builds a source-title lookup using the same keys as the stored citation counters. */
 function buildTitleMap(entries: HistoryEntry[]): Record<string, string> {
   const map: Record<string, string> = {};
   for (const entry of entries) {
     for (const c of entry.citations ?? []) {
-      if (c.title && c.displayTitle) map[c.title] = c.displayTitle;
+      if (c.title && c.displayTitle) map[c.title.replace(/\./g, '-').replace(/\//g, '-').substring(0, 500)] = c.displayTitle;
     }
   }
   return map;
 }
 
-/** Full analytics dashboard for a single shortcut: run history, citation frequency, search queries */
+/** Renders a single labelled number in the overview grid. */
+function StatTile({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div
+      className="rounded-lg border px-3 py-2"
+      style={{ borderColor: 'rgb(var(--border))', backgroundColor: 'rgb(var(--bg-secondary))' }}
+    >
+      <div className="text-xl font-semibold tabular-nums" style={{ color: 'rgb(var(--text-primary))' }}>{value}</div>
+      <div className="text-xs" style={{ color: 'rgb(var(--text-muted))' }}>{label}</div>
+    </div>
+  );
+}
+
+/** Formats an ISO timestamp as a short local date, or a dash when missing or invalid. */
+function formatDate(iso: string | null | undefined): string {
+  if (!iso) return '—';
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+/** Displays recent runs and shared source statistics, refreshing a compact local snapshot. */
 export default function HistoryDashboard({ shortcut }: HistoryDashboardProps) {
-  const [stats, setStats] = useState<PromptStats | null>(null);
-  const [entries, setEntries] = useState<HistoryEntry[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [state, setState] = useState<DashboardState | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    const fetch = async () => {
-      setLoading(true);
-      setError(null);
-      setStats(null);
-      setEntries([]);
+    const cached = readHistorySnapshot(shortcut.id);
+    setState({ promptId: shortcut.id, snapshot: cached, loading: true, error: false });
+
+    /** Refreshes the shared snapshot without replacing cached data on failure. */
+    const refresh = async () => {
       try {
-        const [fetchedStats, fetchedEntries] = await Promise.all([
+        const [stats, entries] = await Promise.all([
           statsClient.readStats(shortcut.id),
           statsClient.readHistory(shortcut.id, 10),
         ]);
-        if (!cancelled) {
-          setStats(fetchedStats);
-          setEntries(fetchedEntries);
-        }
+        if (cancelled) return;
+        const snapshot = { stats, entries };
+        writeHistorySnapshot(shortcut.id, snapshot);
+        setState({ promptId: shortcut.id, snapshot, loading: false, error: false });
       } catch {
-        if (!cancelled) setError('Failed to load history data.');
-      } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setState({ promptId: shortcut.id, snapshot: cached, loading: false, error: true });
       }
     };
-    fetch();
+    refresh();
     return () => { cancelled = true; };
   }, [shortcut.id]);
 
+  const current = state?.promptId === shortcut.id ? state : null;
+  const snapshot = current?.snapshot;
+  const stats = snapshot?.stats;
+  const entries = snapshot?.entries ?? [];
   const titleMap = buildTitleMap(entries);
-
-  const sections: Section[] = [
-    {
-      id: 'timeline',
-      label: 'Run History',
-      render: () => <RunTimeline entries={entries} />,
-    },
-    {
-      id: 'citations',
-      label: 'Citation Frequency',
-      render: () =>
-        stats ? (
-          <CitationChart stats={stats} titleMap={titleMap} />
-        ) : (
-          <p className="text-sm italic" style={{ color: 'rgb(var(--text-muted))' }}>No data.</p>
+  const topSourceEntries = Object.entries(stats?.citationFrequency ?? {})
+    .sort(([, first], [, second]) => second - first)
+    .slice(0, 5);
+  // Same shape as PromptStats, restricted to the top sources, so CitationChart can render it directly.
+  const topSources: PromptStats | null = stats && topSourceEntries.length > 0
+    ? {
+        ...stats,
+        citationFrequency: Object.fromEntries(topSourceEntries),
+        citationGenerationCount: Object.fromEntries(
+          topSourceEntries.map(([key]) => [key, stats.citationGenerationCount?.[key] ?? 0]),
         ),
-    },
-    {
-      id: 'queries',
-      label: 'Search Queries',
-      render: () => <SearchQueryCloud queries={stats?.allSearchQueries ?? []} />,
-    },
-  ];
+      }
+    : null;
+  const queries = [...new Set(entries.flatMap(entry => entry.searchQueries ?? []))];
+  const totalRuns = stats?.totalGenerations ?? 0;
+  const totalCitations = Object.values(stats?.citationFrequency ?? {}).reduce((sum, n) => sum + n, 0);
+  const uniqueSources = Object.keys(stats?.citationFrequency ?? {}).length;
+  const avgCitationsPerRun = totalRuns > 0 ? (totalCitations / totalRuns).toFixed(1) : '—';
+  const recentQueryCount = entries.reduce((sum, entry) => sum + (entry.searchQueries?.length ?? 0), 0);
+  const avgQueriesPerRun = entries.length > 0 ? (recentQueryCount / entries.length).toFixed(1) : '—';
+  const topSourceShare = topSourceEntries.length > 0 && totalRuns > 0 && stats?.citationGenerationCount
+    ? `${Math.round(((stats.citationGenerationCount[topSourceEntries[0][0]] ?? 0) / totalRuns) * 100)}%`
+    : '—';
+  const loading = !current || current.loading;
+  const hasHistory = !!stats || entries.length > 0;
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
+    <div className="my-6 space-y-6">
       <div
         className="flex items-center gap-3 pb-3 border-b"
         style={{ borderColor: 'rgb(var(--border))' }}
       >
         <div>
           <h2 className="text-lg font-semibold" style={{ color: 'rgb(var(--text-primary))' }}>
-            {shortcut.name}
+            History for <span className="bg-linear-to-r from-green-800 to-[rgb(var(--text-primary))] bg-clip-text text-transparent dark:from-green-300 dark:to-white">{shortcut.name}</span>
           </h2>
           <p className="text-xs mt-0.5" style={{ color: 'rgb(var(--text-muted))' }}>
-            {stats
-              ? `${stats.totalGenerations} total ${stats.totalGenerations === 1 ? 'run' : 'runs'} · last ${entries.length > 0 ? '10 runs shown' : 'run: none'}`
-              : 'Loading…'}
+            {snapshot
+              ? `${stats ? `${stats.totalGenerations} total ${stats.totalGenerations === 1 ? 'run' : 'runs'} · ` : ''}${entries.length} recent ${entries.length === 1 ? 'run' : 'runs'} shown`
+              : loading ? 'Loading…' : 'History unavailable'}
+            {snapshot && loading ? ' · Updating…' : ''}
           </p>
         </div>
       </div>
 
-      {loading && (
+      {current?.error && (
+        <p role="status" className="text-sm" style={{ color: 'rgb(var(--text-muted))' }}>
+          {snapshot ? 'Showing saved history. Could not refresh.' : 'Failed to load history data.'}
+        </p>
+      )}
+
+      {loading && !snapshot && (
         <div className="space-y-3">
           {[...Array(3)].map((_, i) => (
             <div
@@ -115,11 +144,7 @@ export default function HistoryDashboard({ shortcut }: HistoryDashboardProps) {
         </div>
       )}
 
-      {error && (
-        <p className="text-sm" style={{ color: 'rgb(var(--text-muted))' }}>{error}</p>
-      )}
-
-      {!loading && !error && !stats && (
+      {!loading && !current?.error && !hasHistory && (
         <div
           className="rounded-xl border p-6 text-center"
           style={{ borderColor: 'rgb(var(--border))', backgroundColor: 'rgb(var(--bg-secondary))' }}
@@ -130,17 +155,60 @@ export default function HistoryDashboard({ shortcut }: HistoryDashboardProps) {
         </div>
       )}
 
-      {!loading && !error && stats && sections.map(section => (
-        <section key={section.id}>
-          <h3
-            className="text-xs font-semibold uppercase tracking-wide mb-3"
-            style={{ color: 'rgb(var(--text-muted))' }}
-          >
-            {section.label}
-          </h3>
-          {section.render()}
-        </section>
-      ))}
+      {snapshot && hasHistory && (
+        <>
+          <section>
+            <p className="text-sm mb-3">Review the historical run information for this prompt below. </p>
+          </section>
+          <section>
+            <h3 className="text-lg font-semibold mb-3" style={{ color: 'rgb(var(--text-primary))' }}>Overview</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <StatTile label="Total runs" value={totalRuns || entries.length} />
+              <StatTile label="Unique sources" value={uniqueSources} />
+              <StatTile label="Total citations" value={totalCitations} />
+              <StatTile label="Avg citations / run" value={avgCitationsPerRun} />
+              <StatTile label="Avg searches / run" value={avgQueriesPerRun} />
+              <StatTile label="Unique queries (recent)" value={queries.length} />
+              <StatTile label="Top source run share" value={topSourceShare} />
+              <StatTile label="Last updated" value={formatDate(stats?.lastUpdatedAt)} />
+            </div>
+          </section>
+          {topSources && (
+            <section>
+              <h3 className="text-lg font-semibold mb-3" style={{ color: 'rgb(var(--text-primary))' }}>Most Cited Sources</h3>
+              <CitationChart stats={topSources} titleMap={titleMap} mode="topSources" />
+              <p className="mt-3 text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
+                Want more? View advanced stats in Additional Details below.
+              </p>
+            </section>
+          )}
+          <section>
+            <h3 className="text-lg font-semibold mb-3" style={{ color: 'rgb(var(--text-primary))' }}>Run History</h3>
+            <RunTimeline entries={entries} totalRuns={stats?.totalGenerations} />
+          </section>
+          <section className="border-t pt-4" style={{ borderColor: 'rgb(var(--border))' }}>
+            <h3 className="text-lg font-semibold mb-3" style={{ color: 'rgb(var(--text-primary))' }}>Additional Details</h3>
+            <div className="space-y-6">
+              {stats && (
+                <section>
+                  <h3 className="text-xs font-semibold uppercase tracking-wide mb-3" style={{ color: 'rgb(var(--text-muted))' }}>Citation Frequency</h3>
+                  <CitationChart stats={stats} titleMap={titleMap} />
+                  <p className="mt-3 text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
+                    How often each source is cited across all runs. "Citations" is the total number of times it was cited; "Runs" is how many runs it appeared in.
+                  </p>
+                </section>
+              )}
+              <section>
+                <h3 className="text-xs font-semibold uppercase tracking-wide mb-3" style={{ color: 'rgb(var(--text-muted))' }}>Queries From Recent Runs</h3>
+                <SearchQueryCloud queries={queries} />
+                <p className="mt-3 text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
+                  The web searches the model ran to find news in recent runs, shown as a combined list with duplicates removed.
+                </p>
+              </section>
+            </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }
